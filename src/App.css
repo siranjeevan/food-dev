@@ -1,0 +1,76 @@
+/* Custom component styles */
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(145,193,48,0.3) 100%);
+}
+
+.text-shadow {
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes magneticPulse {
+  0%, 100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+  25% { transform: translateY(-50%) scale(1.05) rotate(1deg); }
+  50% { transform: translateY(-50%) scale(1.1) rotate(0deg); }
+  75% { transform: translateY(-50%) scale(1.05) rotate(-1deg); }
+}
+
+@keyframes lightning {
+  0%, 100% { opacity: 0.3; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(8px); }
+}
+
+@keyframes orbit {
+  0% { transform: translateY(-50%) rotate(0deg) translateX(16px) rotate(0deg); }
+  100% { transform: translateY(-50%) rotate(360deg) translateX(16px) rotate(-360deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+  50% { text-shadow: 0 0 20px rgba(132, 204, 22, 0.8), 0 0 30px rgba(16, 185, 129, 0.6); }
+}
+
+.nav-arrow {
+  animation: magneticPulse 3s ease-in-out infinite;
+}
+
+.lightning {
+  animation: lightning 1.5s ease-in-out infinite;
+}
+
+.orbit {
+  animation: orbit 4s linear infinite;
+}
+
+.spark:nth-child(6) {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.spark:nth-child(7) {
+  animation: sparkle 2s ease-in-out infinite 0.5s;
+}
+
+.spark:nth-child(8) {
+  animation: sparkle 2s ease-in-out infinite 1s;
+}
+
+.hint-text {
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
